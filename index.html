@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌸 Kawaii Study Schedule 2025 🌸</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Floating Kawaii Mascot -->
+    <div class="mascot" id="mascot">
+        <div class="mascot-body">
+            <div class="mascot-face">
+                <div class="mascot-eyes">
+                    <div class="eye left-eye"></div>
+                    <div class="eye right-eye"></div>
+                </div>
+                <div class="mascot-mouth"></div>
+                <div class="mascot-blush left-blush"></div>
+                <div class="mascot-blush right-blush"></div>
+            </div>
+            <div class="mascot-ears">
+                <div class="ear left-ear"></div>
+                <div class="ear right-ear"></div>
+            </div>
+        </div>
+        <div class="mascot-message" id="mascotMessage">Ready to study! ✨</div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <h1 class="title">🌸 Kawaii Study Schedule 🌸</h1>
+            <div class="view-toggle">
+                <button class="view-btn active" data-view="weekly">📅 Weekly</button>
+                <button class="view-btn" data-view="daily">📝 Daily</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Weekly View -->
+        <div class="view-container" id="weeklyView">
+            <div class="week-grid">
+                <div class="day-card" data-day="monday">
+                    <div class="day-header">
+                        <h3>Monday</h3>
+                        <span class="day-emoji">🌅</span>
+                    </div>
+                    <div class="task-count">0 tasks</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" data-progress="0"></div>
+                    </div>
+                </div>
+                <div class="day-card" data-day="tuesday">
+                    <div class="day-header">
+                        <h3>Tuesday</h3>
+                        <span class="day-emoji">🌺</span>
+                    </div>
+                    <div class="task-count">0 tasks</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" data-progress="0"></div>
+                    </div>
+                </div>
+                <div class="day-card" data-day="wednesday">
+                    <div class="day-header">
+                        <h3>Wednesday</h3>
+                        <span class="day-emoji">🌸</span>
+                    </div>
+                    <div class="task-count">0 tasks</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" data-progress="0"></div>
+                    </div>
+                </div>
+                <div class="day-card" data-day="thursday">
+                    <div class="day-header">
+                        <h3>Thursday</h3>
+                        <span class="day-emoji">🌷</span>
+                    </div>
+                    <div class="task-count">0 tasks</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" data-progress="0"></div>
+                    </div>
+                </div>
+                <div class="day-card" data-day="friday">
+                    <div class="day-header">
+                        <h3>Friday</h3>
+                        <span class="day-emoji">🌻</span>
+                    </div>
+                    <div class="task-count">0 tasks</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" data-progress="0"></div>
+                    </div>
+                </div>
+                <div class="day-card" data-day="saturday">
+                    <div class="day-header">
+                        <h3>Saturday</h3>
+                        <span class="day-emoji">🌈</span>
+                    </div>
+                    <div class="task-count">0 tasks</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" data-progress="0"></div>
+                    </div>
+                </div>
+                <div class="day-card" data-day="sunday">
+                    <div class="day-header">
+                        <h3>Sunday</h3>
+                        <span class="day-emoji">⭐</span>
+                    </div>
+                    <div class="task-count">0 tasks</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" data-progress="0"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Daily View -->
+        <div class="view-container hidden" id="dailyView">
+            <div class="daily-header">
+                <button class="back-btn" id="backToWeekly">← Back to Weekly</button>
+                <h2 id="selectedDayTitle">Monday</h2>
+                <button class="add-task-btn" id="addTaskBtn">+ Add Task</button>
+            </div>
+            
+            <div class="daily-progress">
+                <div class="progress-info">
+                    <span class="progress-text">Daily Progress</span>
+                    <span class="progress-percentage" id="dailyProgressPercentage">0%</span>
+                </div>
+                <div class="daily-progress-bar">
+                    <div class="daily-progress-fill" id="dailyProgressFill"></div>
+                </div>
+            </div>
+
+            <div class="tasks-container" id="tasksContainer">
+                <!-- Tasks will be dynamically added here -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Add Task Modal -->
+    <div class="modal-overlay" id="taskModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>✨ Add New Task ✨</h3>
+                <button class="close-btn" id="closeModal">×</button>
+            </div>
+            <form class="task-form" id="taskForm">
+                <div class="form-group">
+                    <label for="taskSubject">Subject</label>
+                    <input type="text" id="taskSubject" placeholder="e.g., Math, Science, Literature..." required>
+                </div>
+                <div class="form-group">
+                    <label for="taskDescription">Description</label>
+                    <textarea id="taskDescription" placeholder="What do you need to study? 📚" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="taskEmoji">Emoji (optional)</label>
+                    <input type="text" id="taskEmoji" placeholder="📖 🧮 🔬 📝" maxlength="2">
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="cancel-btn" id="cancelTask">Cancel</button>
+                    <button type="submit" class="save-btn">Save Task ✨</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Celebration Animation -->
+    <div class="celebration" id="celebration">
+        <div class="confetti"></div>
+        <div class="confetti"></div>
+        <div class="confetti"></div>
+        <div class="confetti"></div>
+        <div class="confetti"></div>
+        <div class="confetti"></div>
+        <div class="confetti"></div>
+        <div class="confetti"></div>
+        <div class="confetti"></div>
+        <div class="confetti"></div>
+        <div class="celebration-message">
+            <h2>🎉 Amazing! 🎉</h2>
+            <p>All tasks completed for today!</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
